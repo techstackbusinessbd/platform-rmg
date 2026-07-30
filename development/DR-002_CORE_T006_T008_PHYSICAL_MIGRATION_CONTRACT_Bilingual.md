@@ -108,7 +108,7 @@ Each run records Git commit, controlled-manifest hash, container/image digest, P
 
 ## 10. Current gate
 
-DR-002 documentation contract and AI/owner technical precheck are complete with `PASS-WITH-RISK`; see [DR002-EV-001](evidence/DR002_CORE_T006_T008_ACCOUNTABLE_READINESS_EVIDENCE_2026-07-30_Bilingual.md). Runtime migration authoring/execution remains conditional on a recoverable Git checkpoint plus recorded DBA/Security/Architecture accountable treatment. Same-person/AI evidence is not independent review.
+DR-002 documentation contract and AI/owner technical precheck are complete with `PASS-WITH-RISK`; see [DR002-EV-001](evidence/DR002_CORE_T006_T008_ACCOUNTABLE_READINESS_EVIDENCE_2026-07-30_Bilingual.md). Recoverable baseline checkpoint `e4ba21bc8c6f37c45e1954967d5160b8cbb3f1c6` is complete. Runtime authoring is now blocked only on exact MIG-001 application-schema/ownership disposition and recorded DBA/Security/Architecture accountable treatment; execution additionally requires PostgreSQL evidence. Same-person/AI evidence is not independent review.
 
 DEC-062 first table gate: [COL-APP-001 CORE-MIG-002 Exact Column Approval](COL-APP-001_CORE_MIG002_EXACT_COLUMN_APPROVAL_Bilingual.md) — DEC-063 System Owner exact column approval complete; additional columns NONE. Runtime gates remain unchanged.
 

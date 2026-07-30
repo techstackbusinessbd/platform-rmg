@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Evidence ID | DR002-EV-001 |
-| Version | 2.0.0 |
+| Version | 2.1.0 |
 | Date/timezone | 2026-07-30, Asia/Dhaka |
 | Authority | DEC-061 / DR-001 |
 | Scope | Documentation and semantic precheck for RP006-T006..T008 |
@@ -61,7 +61,7 @@ Algorithm: SHA-256. Hashes freeze the inputs reviewed by this evidence; any chan
 
 | Controlled input | SHA-256 |
 |---|---|
-| `development/DR-002_CORE_T006_T008_PHYSICAL_MIGRATION_CONTRACT_Bilingual.md` | `abaffc6f718f183858ea2e55e2c908419929dd13fa8936ffd29e8915c20dcfce` |
+| `development/DR-002_CORE_T006_T008_PHYSICAL_MIGRATION_CONTRACT_Bilingual.md` | `147fd521b4d0e279ba468619773bf448b4a288685b3e4562a0f0509a90d87f21` |
 | `development/COL-APP-001_CORE_MIG002_EXACT_COLUMN_APPROVAL_Bilingual.md` | `d500ed7d16e60d22cda143e8806d8749ab124bf3828015e3d924b22172610377` |
 | `development/COL-APP-002_CORE_MIG003_EXACT_COLUMN_APPROVAL_Bilingual.md` | `e6893156c4215a76d9a99921b5cc0b6ab222af9f2cddfa57126b408cf3a2340c` |
 | `development/COL-APP-003_CORE_MIG004_EXACT_COLUMN_APPROVAL_Bilingual.md` | `381844b8ae9d97443b9d3869ca1be84edd3cf465841e3920277f19395951937e` |
@@ -88,8 +88,8 @@ System Owner approval is valid project authority but is not presented as indepen
 
 ## 6. Runtime entry conditions
 
-- [ ] A recoverable Git checkpoint identifies the exact controlled baseline.
-- [ ] DEC-062 exact per-table column manifest is presented; every out-of-contract additional column has explicit System Owner approval.
+- [x] Recoverable Git checkpoint `e4ba21bc8c6f37c45e1954967d5160b8cbb3f1c6` identifies the approved baseline; commit subject `chore: establish approved ERP readiness baseline`, 2026-07-30 Asia/Dhaka.
+- [x] DEC-063..067 approve exact manifests for all 49 Core tables; every package records additional columns `NONE`.
 - [ ] T006 branch contains only MIG-001..008; T007/T008 files do not exist early.
 - [ ] Accountable DBA/Security/Architecture treatment is recorded against this exact contract or an approved delta.
 - [ ] PostgreSQL 18.4/container digests and sanitized commands are captured.
@@ -116,3 +116,4 @@ Until these conditions close, the permitted next action is documentation continu
 | 1.8.0 | 2026-07-30 | Registered pending COL-APP-004 and refreshed the controlled DR-002 hash | PASS-WITH-RISK |
 | 1.9.0 | 2026-07-30 | Added compact 23-table COL-APP-005 batch gate and refreshed DR-002 hash | PASS-WITH-RISK |
 | 2.0.0 | 2026-07-30 | Recorded DEC-066/067 batch approvals; validated 49/49 unique Core table IDs across approved packages | PASS-WITH-RISK |
+| 2.1.0 | 2026-07-30 | Recorded recoverable initial Git checkpoint and isolated MIG-001 schema/ownership disposition | PASS-WITH-RISK |
