@@ -1,0 +1,1240 @@
+{
+  "/settings": {
+    "get": {
+      "operationId": "CORE-API-197",
+      "summary": "core.setting.view; assigned scope",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-183"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004"
+      ],
+      "x-physical-boundary": [
+        "CORE-DB-133/134/145"
+      ],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "200": {
+          "description": "Governed success for CORE-API-197",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "title": "CORE-API-197 response data",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "status": {
+                              "type": "string",
+                              "maxLength": 60
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "created_at": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "updated_at": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "$ref": "../openapi.source.json#/components/parameters/Page"
+        },
+        {
+          "$ref": "../openapi.source.json#/components/parameters/PerPage"
+        }
+      ],
+      "x-success-status": 200,
+      "x-rate-limit": {
+        "class": "STANDARD_READ",
+        "limit": 120,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "NOT_REQUIRED",
+        "scope": null,
+        "ttl_seconds": null
+      },
+      "x-audit-event": "core.api.197.get",
+      "x-audit-class": "SECURITY_SENSITIVE",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-197-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-197-E001",
+            "CORE-ERR-002": "CORE-OPTC-197-E002",
+            "CORE-ERR-003": "CORE-OPTC-197-E003",
+            "CORE-ERR-004": "CORE-OPTC-197-E004"
+          }
+        },
+        "request": {
+          "path": {},
+          "query": {
+            "page": 1,
+            "per_page": 1
+          },
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 200,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"title\":\"CORE-API-197 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  },
+  "/settings/{setting_key}": {
+    "get": {
+      "operationId": "CORE-API-198",
+      "summary": "same scoped view",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-183"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004"
+      ],
+      "x-physical-boundary": [],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "200": {
+          "description": "Governed success for CORE-API-198",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "title": "CORE-API-198 response data",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 60
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "setting_key",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "UUIDv7 identifier"
+        }
+      ],
+      "x-success-status": 200,
+      "x-rate-limit": {
+        "class": "STANDARD_READ",
+        "limit": 120,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "NOT_REQUIRED",
+        "scope": null,
+        "ttl_seconds": null
+      },
+      "x-audit-event": "core.api.198.get",
+      "x-audit-class": "SECURITY_SENSITIVE",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-198-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-198-E001",
+            "CORE-ERR-002": "CORE-OPTC-198-E002",
+            "CORE-ERR-003": "CORE-OPTC-198-E003",
+            "CORE-ERR-004": "CORE-OPTC-198-E004"
+          }
+        },
+        "request": {
+          "path": {
+            "setting_key": "018f0000-0000-7000-8000-000000009999"
+          },
+          "query": {},
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 200,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"title\":\"CORE-API-198 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  },
+  "/setting-versions": {
+    "post": {
+      "operationId": "CORE-API-199",
+      "summary": "core.setting.draft.create; GRANTABLE",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-184"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004",
+        "CORE-ERR-005",
+        "CORE-ERR-010"
+      ],
+      "x-physical-boundary": [],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "201": {
+          "description": "Governed success for CORE-API-199",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "title": "CORE-API-199 response data",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 60
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "title": "CORE-API-199 request",
+              "properties": {
+                "setting_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "scope_type": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "scope_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "value_type": {
+                  "type": "string",
+                  "enum": [
+                    "STRING",
+                    "INTEGER",
+                    "DECIMAL",
+                    "BOOLEAN",
+                    "JSON",
+                    "SECRET_REFERENCE"
+                  ]
+                },
+                "value": {},
+                "reason": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 500
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "setting_key",
+                "scope_type",
+                "value_type",
+                "value",
+                "reason"
+              ]
+            }
+          }
+        }
+      },
+      "x-success-status": 201,
+      "x-rate-limit": {
+        "class": "STANDARD_WRITE",
+        "limit": 60,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "NOT_REQUIRED",
+        "scope": null,
+        "ttl_seconds": null
+      },
+      "x-audit-event": "core.api.199.post",
+      "x-audit-class": "BUSINESS_CONTROLLED",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422,
+        "CORE-ERR-005": 409,
+        "CORE-ERR-010": 403
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-199-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-199-E001",
+            "CORE-ERR-002": "CORE-OPTC-199-E002",
+            "CORE-ERR-003": "CORE-OPTC-199-E003",
+            "CORE-ERR-004": "CORE-OPTC-199-E004",
+            "CORE-ERR-005": "CORE-OPTC-199-E005",
+            "CORE-ERR-010": "CORE-OPTC-199-E010"
+          }
+        },
+        "request": {
+          "path": {},
+          "query": {},
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          },
+          "body": {
+            "setting_key": "RP005-SETTING-KEY",
+            "scope_type": "COMPANY",
+            "value_type": "STRING",
+            "value": "RP005-VALUE",
+            "reason": "RP-005 deterministic authorized test reason"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 201,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"title\":\"CORE-API-199 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  },
+  "/setting-versions/{version_id}": {
+    "patch": {
+      "operationId": "CORE-API-200",
+      "summary": "core.setting.draft.update; GRANTABLE",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-185"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004",
+        "CORE-ERR-005",
+        "CORE-ERR-006",
+        "CORE-ERR-010"
+      ],
+      "x-physical-boundary": [],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "200": {
+          "description": "Governed success for CORE-API-200",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "title": "CORE-API-200 response data",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 60
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "version_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "UUIDv7 identifier"
+        },
+        {
+          "$ref": "../openapi.source.json#/components/parameters/IfMatch"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "title": "CORE-API-200 request",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "code": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "status": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "effective_from": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "effective_to": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "x-success-status": 200,
+      "x-rate-limit": {
+        "class": "STANDARD_WRITE",
+        "limit": 60,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "NOT_REQUIRED",
+        "scope": null,
+        "ttl_seconds": null
+      },
+      "x-audit-event": "core.api.200.patch",
+      "x-audit-class": "BUSINESS_CONTROLLED",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422,
+        "CORE-ERR-005": 409,
+        "CORE-ERR-006": 409,
+        "CORE-ERR-010": 403
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-200-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-200-E001",
+            "CORE-ERR-002": "CORE-OPTC-200-E002",
+            "CORE-ERR-003": "CORE-OPTC-200-E003",
+            "CORE-ERR-004": "CORE-OPTC-200-E004",
+            "CORE-ERR-005": "CORE-OPTC-200-E005",
+            "CORE-ERR-006": "CORE-OPTC-200-E006",
+            "CORE-ERR-010": "CORE-OPTC-200-E010"
+          }
+        },
+        "request": {
+          "path": {
+            "version_id": "018f0000-0000-7000-8000-000000002001"
+          },
+          "query": {},
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "If-Match": "\"v1\"",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          },
+          "body": {
+            "name": "RP005 Deterministic Test",
+            "code": "RP005-CODE",
+            "description": "RP005-DESCRIPTION",
+            "status": "ACTIVE",
+            "effective_from": "2026-08-01T04:00:00Z",
+            "effective_to": "2026-08-31T04:00:00Z"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 200,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"title\":\"CORE-API-200 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  },
+  "/setting-versions/{version_id}/activate": {
+    "post": {
+      "operationId": "CORE-API-201",
+      "summary": "core.setting.activate; classified approval",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-186"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004",
+        "CORE-ERR-005",
+        "CORE-ERR-010",
+        "CORE-ERR-011",
+        "CORE-ERR-012"
+      ],
+      "x-physical-boundary": [
+        "CORE-DB-130",
+        "CORE-DB-148"
+      ],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "200": {
+          "description": "Governed success for CORE-API-201",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "title": "CORE-API-201 response data",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 60
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "version_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "UUIDv7 identifier"
+        },
+        {
+          "$ref": "../openapi.source.json#/components/parameters/IdempotencyKey"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "title": "CORE-API-201 request",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 500
+                },
+                "effective_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expected_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      },
+      "x-success-status": 200,
+      "x-rate-limit": {
+        "class": "STANDARD_WRITE",
+        "limit": 60,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "REQUIRED",
+        "scope": "tenant+actor+operation+key",
+        "ttl_seconds": 86400
+      },
+      "x-audit-event": "core.api.201.post",
+      "x-audit-class": "BUSINESS_CONTROLLED",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422,
+        "CORE-ERR-005": 409,
+        "CORE-ERR-010": 403,
+        "CORE-ERR-011": 409,
+        "CORE-ERR-012": 409
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-201-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-201-E001",
+            "CORE-ERR-002": "CORE-OPTC-201-E002",
+            "CORE-ERR-003": "CORE-OPTC-201-E003",
+            "CORE-ERR-004": "CORE-OPTC-201-E004",
+            "CORE-ERR-005": "CORE-OPTC-201-E005",
+            "CORE-ERR-010": "CORE-OPTC-201-E010",
+            "CORE-ERR-011": "CORE-OPTC-201-E011",
+            "CORE-ERR-012": "CORE-OPTC-201-E012"
+          }
+        },
+        "request": {
+          "path": {
+            "version_id": "018f0000-0000-7000-8000-000000002001"
+          },
+          "query": {},
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "Idempotency-Key": "RP005-IDEMPOTENCY-KEY",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          },
+          "body": {
+            "reason": "RP-005 deterministic authorized test reason"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 200,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"title\":\"CORE-API-201 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  },
+  "/setting-versions/{version_id}/deactivate": {
+    "post": {
+      "operationId": "CORE-API-202",
+      "summary": "core.setting.deactivate; classified scope",
+      "tags": [
+        "Settings"
+      ],
+      "x-requirements": [
+        "CORE-FR-187"
+      ],
+      "x-permission-scope": "",
+      "x-error-catalog": [
+        "CORE-ERR-001",
+        "CORE-ERR-002",
+        "CORE-ERR-003",
+        "CORE-ERR-004",
+        "CORE-ERR-005",
+        "CORE-ERR-010"
+      ],
+      "x-physical-boundary": [],
+      "x-inventory-status": "FROZEN",
+      "security": [
+        {
+          "sanctumCookie": []
+        },
+        {
+          "sanctumBearer": []
+        }
+      ],
+      "responses": {
+        "401": {
+          "$ref": "../openapi.source.json#/components/responses/Unauthenticated"
+        },
+        "403": {
+          "$ref": "../openapi.source.json#/components/responses/Forbidden"
+        },
+        "409": {
+          "$ref": "../openapi.source.json#/components/responses/Conflict"
+        },
+        "422": {
+          "$ref": "../openapi.source.json#/components/responses/Validation"
+        },
+        "429": {
+          "$ref": "../openapi.source.json#/components/responses/RateLimited"
+        },
+        "500": {
+          "$ref": "../openapi.source.json#/components/responses/ServerError"
+        },
+        "200": {
+          "description": "Governed success for CORE-API-202",
+          "headers": {
+            "X-Correlation-ID": {
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../openapi.source.json#/components/schemas/SuccessEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "title": "CORE-API-202 response data",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 60
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "version_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "UUIDv7 identifier"
+        },
+        {
+          "$ref": "../openapi.source.json#/components/parameters/IdempotencyKey"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "title": "CORE-API-202 request",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 500
+                },
+                "effective_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expected_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      },
+      "x-success-status": 200,
+      "x-rate-limit": {
+        "class": "PRIVILEGED_WRITE",
+        "limit": 20,
+        "window_seconds": 60
+      },
+      "x-idempotency": {
+        "policy": "REQUIRED",
+        "scope": "tenant+actor+operation+key",
+        "ttl_seconds": 86400
+      },
+      "x-audit-event": "core.api.202.post",
+      "x-audit-class": "BUSINESS_CONTROLLED",
+      "x-error-status-map": {
+        "CORE-ERR-001": 401,
+        "CORE-ERR-002": 403,
+        "CORE-ERR-003": 403,
+        "CORE-ERR-004": 422,
+        "CORE-ERR-005": 409,
+        "CORE-ERR-010": 403
+      },
+      "x-rp005-test-contract": {
+        "fixtureProfile": "RP005-FIX-CORE-001",
+        "caseIds": {
+          "success": "CORE-OPTC-202-SUCCESS",
+          "errors": {
+            "CORE-ERR-001": "CORE-OPTC-202-E001",
+            "CORE-ERR-002": "CORE-OPTC-202-E002",
+            "CORE-ERR-003": "CORE-OPTC-202-E003",
+            "CORE-ERR-004": "CORE-OPTC-202-E004",
+            "CORE-ERR-005": "CORE-OPTC-202-E005",
+            "CORE-ERR-010": "CORE-OPTC-202-E010"
+          }
+        },
+        "request": {
+          "path": {
+            "version_id": "018f0000-0000-7000-8000-000000002001"
+          },
+          "query": {},
+          "headers": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001",
+            "Idempotency-Key": "RP005-IDEMPOTENCY-KEY",
+            "Cookie": "platform_session=${RP005_TEST_SESSION_ALLOWED}",
+            "X-CSRF-TOKEN": "${RP005_TEST_CSRF_ALLOWED}"
+          },
+          "body": {
+            "reason": "RP-005 deterministic authorized test reason"
+          }
+        },
+        "successAssertion": {
+          "httpStatus": 200,
+          "header": {
+            "X-Correlation-ID": "018f0000-0000-7000-8000-000000009001"
+          },
+          "body": {
+            "success": true,
+            "code": "OPERATION_COMPLETED",
+            "message": "Operation completed successfully"
+          },
+          "schema": "{\"allOf\":[{\"$ref\":\"#/components/schemas/SuccessEnvelope\"},{\"type\":\"object\",\"properties\":{\"data\":{\"type\":\"object\",\"title\":\"CORE-API-202 response data\",\"properties\":{\"id\":{\"type\":\"string\",\"format\":\"uuid\"},\"status\":{\"type\":\"string\",\"maxLength\":60},\"version\":{\"type\":\"integer\",\"minimum\":1},\"created_at\":{\"type\":\"string\",\"format\":\"date-time\"},\"updated_at\":{\"type\":\"string\",\"format\":\"date-time\"}},\"additionalProperties\":false}}}]}"
+        },
+        "stateAssertion": "GET/HEAD performs no business mutation; mutation commits exactly one authorized lifecycle/version change and no cross-tenant row; any error commits zero business changes.",
+        "auditAssertion": "Successful business/security mutation emits one redacted event with the fixed correlation ID after commit; denied/invalid attempts emit only the governed security-attempt event when required and never secret/PII values.",
+        "cleanup": "Delete only mutable RP005 fixture rows in reverse FK order; immutable audit/evidence rows remain and the run is logically retired by run_id."
+      }
+    }
+  }
+}

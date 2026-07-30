@@ -1,0 +1,392 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "Platform RMG Core API",
+    "version": "1.0.0",
+    "description": "RP-004 documentation-only frozen contract. Application implementation authority is not granted."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/bootstrap/activate": {
+      "$ref": "./paths/authentication.json#/~1bootstrap~1activate"
+    },
+    "/auth/login": {
+      "$ref": "./paths/authentication.json#/~1auth~1login"
+    },
+    "/auth/me": {
+      "$ref": "./paths/authentication.json#/~1auth~1me"
+    },
+    "/auth/logout": {
+      "$ref": "./paths/authentication.json#/~1auth~1logout"
+    },
+    "/auth/password-reset-requests": {
+      "$ref": "./paths/authentication.json#/~1auth~1password-reset-requests"
+    },
+    "/auth/password-resets": {
+      "$ref": "./paths/authentication.json#/~1auth~1password-resets"
+    },
+    "/auth/password-change": {
+      "$ref": "./paths/authentication.json#/~1auth~1password-change"
+    },
+    "/auth/authenticators": {
+      "$ref": "./paths/authentication.json#/~1auth~1authenticators"
+    },
+    "/auth/authenticator-enrollments": {
+      "$ref": "./paths/authentication.json#/~1auth~1authenticator-enrollments"
+    },
+    "/auth/authenticator-enrollments/{enrollment_id}/complete": {
+      "$ref": "./paths/authentication.json#/~1auth~1authenticator-enrollments~1{enrollment_id}~1complete"
+    },
+    "/auth/authenticators/{authenticator_id}/revoke": {
+      "$ref": "./paths/authentication.json#/~1auth~1authenticators~1{authenticator_id}~1revoke"
+    },
+    "/auth/mfa-challenges/{challenge_id}/verify": {
+      "$ref": "./paths/authentication.json#/~1auth~1mfa-challenges~1{challenge_id}~1verify"
+    },
+    "/auth/recovery-code-sets": {
+      "$ref": "./paths/authentication.json#/~1auth~1recovery-code-sets"
+    },
+    "/auth/mfa-recovery-requests": {
+      "$ref": "./paths/authentication.json#/~1auth~1mfa-recovery-requests"
+    },
+    "/auth/mfa-recovery-requests/{request_id}/approve": {
+      "$ref": "./paths/authentication.json#/~1auth~1mfa-recovery-requests~1{request_id}~1approve"
+    },
+    "/auth/mfa-recovery-requests/{request_id}/reject": {
+      "$ref": "./paths/authentication.json#/~1auth~1mfa-recovery-requests~1{request_id}~1reject"
+    },
+    "/sessions": {
+      "$ref": "./paths/authentication.json#/~1sessions"
+    },
+    "/sessions/{session_id}/revoke": {
+      "$ref": "./paths/authentication.json#/~1sessions~1{session_id}~1revoke"
+    },
+    "/users/{user_id}/sessions/revoke": {
+      "$ref": "./paths/authentication.json#/~1users~1{user_id}~1sessions~1revoke"
+    },
+    "/contexts": {
+      "$ref": "./paths/authentication.json#/~1contexts"
+    },
+    "/context-switches": {
+      "$ref": "./paths/authentication.json#/~1context-switches"
+    },
+    "/auth/reauthentication": {
+      "$ref": "./paths/authentication.json#/~1auth~1reauthentication"
+    },
+    "/invitations": {
+      "$ref": "./paths/provisioning.json#/~1invitations"
+    },
+    "/invitations/{invitation_id}": {
+      "$ref": "./paths/provisioning.json#/~1invitations~1{invitation_id}"
+    },
+    "/invitations/{invitation_id}/reissue": {
+      "$ref": "./paths/provisioning.json#/~1invitations~1{invitation_id}~1reissue"
+    },
+    "/invitations/{invitation_id}/revoke": {
+      "$ref": "./paths/provisioning.json#/~1invitations~1{invitation_id}~1revoke"
+    },
+    "/invitations/{invitation_id}/activate": {
+      "$ref": "./paths/provisioning.json#/~1invitations~1{invitation_id}~1activate"
+    },
+    "/invitation-clearance-requests": {
+      "$ref": "./paths/provisioning.json#/~1invitation-clearance-requests"
+    },
+    "/invitation-clearance-requests/{request_id}": {
+      "$ref": "./paths/provisioning.json#/~1invitation-clearance-requests~1{request_id}"
+    },
+    "/invitation-clearance-requests/{request_id}/approve": {
+      "$ref": "./paths/provisioning.json#/~1invitation-clearance-requests~1{request_id}~1approve"
+    },
+    "/invitation-clearance-requests/{request_id}/reject": {
+      "$ref": "./paths/provisioning.json#/~1invitation-clearance-requests~1{request_id}~1reject"
+    },
+    "/identity-reconciliation-cases": {
+      "$ref": "./paths/provisioning.json#/~1identity-reconciliation-cases"
+    },
+    "/identity-reconciliation-cases/{case_id}": {
+      "$ref": "./paths/provisioning.json#/~1identity-reconciliation-cases~1{case_id}"
+    },
+    "/identity-reconciliation-cases/{case_id}/resolve": {
+      "$ref": "./paths/provisioning.json#/~1identity-reconciliation-cases~1{case_id}~1resolve"
+    },
+    "/users": {
+      "$ref": "./paths/provisioning.json#/~1users"
+    },
+    "/users/{user_id}": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}"
+    },
+    "/users/{user_id}/suspend": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1suspend"
+    },
+    "/users/{user_id}/lock": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1lock"
+    },
+    "/users/{user_id}/unlock": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1unlock"
+    },
+    "/users/{user_id}/deactivate": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1deactivate"
+    },
+    "/users/{user_id}/reinstate": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1reinstate"
+    },
+    "/users/{user_id}/organization-assignments": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1organization-assignments"
+    },
+    "/users/{user_id}/organization-assignments/{assignment_id}": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1organization-assignments~1{assignment_id}"
+    },
+    "/users/{user_id}/organization-assignments/{assignment_id}/revoke": {
+      "$ref": "./paths/provisioning.json#/~1users~1{user_id}~1organization-assignments~1{assignment_id}~1revoke"
+    },
+    "/sponsored-access-successor-requests": {
+      "$ref": "./paths/provisioning.json#/~1sponsored-access-successor-requests"
+    },
+    "/sponsored-access-successor-requests/{request_id}": {
+      "$ref": "./paths/provisioning.json#/~1sponsored-access-successor-requests~1{request_id}"
+    },
+    "/sponsored-access-successor-requests/{request_id}/approve": {
+      "$ref": "./paths/provisioning.json#/~1sponsored-access-successor-requests~1{request_id}~1approve"
+    },
+    "/sponsored-access-successor-requests/{request_id}/reject": {
+      "$ref": "./paths/provisioning.json#/~1sponsored-access-successor-requests~1{request_id}~1reject"
+    },
+    "/organizations": {
+      "$ref": "./paths/organization.json#/~1organizations"
+    },
+    "/organizations/{organization_type}/{organization_id}": {
+      "$ref": "./paths/organization.json#/~1organizations~1{organization_type}~1{organization_id}"
+    },
+    "/companies": {
+      "$ref": "./paths/organization.json#/~1companies"
+    },
+    "/companies/{company_id}": {
+      "$ref": "./paths/organization.json#/~1companies~1{company_id}"
+    },
+    "/companies/{company_id}/activate": {
+      "$ref": "./paths/organization.json#/~1companies~1{company_id}~1activate"
+    },
+    "/companies/{company_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1companies~1{company_id}~1deactivate"
+    },
+    "/factories": {
+      "$ref": "./paths/organization.json#/~1factories"
+    },
+    "/factories/{factory_id}": {
+      "$ref": "./paths/organization.json#/~1factories~1{factory_id}"
+    },
+    "/factories/{factory_id}/activate": {
+      "$ref": "./paths/organization.json#/~1factories~1{factory_id}~1activate"
+    },
+    "/factories/{factory_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1factories~1{factory_id}~1deactivate"
+    },
+    "/units": {
+      "$ref": "./paths/organization.json#/~1units"
+    },
+    "/units/{unit_id}": {
+      "$ref": "./paths/organization.json#/~1units~1{unit_id}"
+    },
+    "/units/{unit_id}/activate": {
+      "$ref": "./paths/organization.json#/~1units~1{unit_id}~1activate"
+    },
+    "/units/{unit_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1units~1{unit_id}~1deactivate"
+    },
+    "/departments": {
+      "$ref": "./paths/organization.json#/~1departments"
+    },
+    "/departments/{department_id}": {
+      "$ref": "./paths/organization.json#/~1departments~1{department_id}"
+    },
+    "/departments/{department_id}/activate": {
+      "$ref": "./paths/organization.json#/~1departments~1{department_id}~1activate"
+    },
+    "/departments/{department_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1departments~1{department_id}~1deactivate"
+    },
+    "/floors": {
+      "$ref": "./paths/organization.json#/~1floors"
+    },
+    "/floors/{floor_id}": {
+      "$ref": "./paths/organization.json#/~1floors~1{floor_id}"
+    },
+    "/floors/{floor_id}/activate": {
+      "$ref": "./paths/organization.json#/~1floors~1{floor_id}~1activate"
+    },
+    "/floors/{floor_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1floors~1{floor_id}~1deactivate"
+    },
+    "/lines": {
+      "$ref": "./paths/organization.json#/~1lines"
+    },
+    "/lines/{line_id}": {
+      "$ref": "./paths/organization.json#/~1lines~1{line_id}"
+    },
+    "/lines/{line_id}/activate": {
+      "$ref": "./paths/organization.json#/~1lines~1{line_id}~1activate"
+    },
+    "/lines/{line_id}/deactivate": {
+      "$ref": "./paths/organization.json#/~1lines~1{line_id}~1deactivate"
+    },
+    "/roles": {
+      "$ref": "./paths/access.json#/~1roles"
+    },
+    "/permissions": {
+      "$ref": "./paths/access.json#/~1permissions"
+    },
+    "/roles/{role_id}": {
+      "$ref": "./paths/access.json#/~1roles~1{role_id}"
+    },
+    "/roles/{role_id}/activate": {
+      "$ref": "./paths/access.json#/~1roles~1{role_id}~1activate"
+    },
+    "/roles/{role_id}/deactivate": {
+      "$ref": "./paths/access.json#/~1roles~1{role_id}~1deactivate"
+    },
+    "/roles/{role_id}/permissions": {
+      "$ref": "./paths/access.json#/~1roles~1{role_id}~1permissions"
+    },
+    "/roles/{role_id}/permissions/{permission_id}/detach": {
+      "$ref": "./paths/access.json#/~1roles~1{role_id}~1permissions~1{permission_id}~1detach"
+    },
+    "/access-requests": {
+      "$ref": "./paths/access.json#/~1access-requests"
+    },
+    "/access-requests/{request_id}/cancel": {
+      "$ref": "./paths/access.json#/~1access-requests~1{request_id}~1cancel"
+    },
+    "/access-requests/{request_id}/approve": {
+      "$ref": "./paths/access.json#/~1access-requests~1{request_id}~1approve"
+    },
+    "/access-requests/{request_id}/reject": {
+      "$ref": "./paths/access.json#/~1access-requests~1{request_id}~1reject"
+    },
+    "/emergency-access-grants": {
+      "$ref": "./paths/access.json#/~1emergency-access-grants"
+    },
+    "/emergency-access-grants/{grant_id}": {
+      "$ref": "./paths/access.json#/~1emergency-access-grants~1{grant_id}"
+    },
+    "/emergency-access-grants/{grant_id}/reviews": {
+      "$ref": "./paths/access.json#/~1emergency-access-grants~1{grant_id}~1reviews"
+    },
+    "/access-recertifications": {
+      "$ref": "./paths/access.json#/~1access-recertifications"
+    },
+    "/access-recertifications/{recertification_id}": {
+      "$ref": "./paths/access.json#/~1access-recertifications~1{recertification_id}"
+    },
+    "/access-recertifications/{recertification_id}/decisions": {
+      "$ref": "./paths/access.json#/~1access-recertifications~1{recertification_id}~1decisions"
+    },
+    "/settings": {
+      "$ref": "./paths/settings.json#/~1settings"
+    },
+    "/settings/{setting_key}": {
+      "$ref": "./paths/settings.json#/~1settings~1{setting_key}"
+    },
+    "/setting-versions": {
+      "$ref": "./paths/settings.json#/~1setting-versions"
+    },
+    "/setting-versions/{version_id}": {
+      "$ref": "./paths/settings.json#/~1setting-versions~1{version_id}"
+    },
+    "/setting-versions/{version_id}/activate": {
+      "$ref": "./paths/settings.json#/~1setting-versions~1{version_id}~1activate"
+    },
+    "/setting-versions/{version_id}/deactivate": {
+      "$ref": "./paths/settings.json#/~1setting-versions~1{version_id}~1deactivate"
+    },
+    "/audit-events": {
+      "$ref": "./paths/audit.json#/~1audit-events"
+    },
+    "/audit-events/{event_id}": {
+      "$ref": "./paths/audit.json#/~1audit-events~1{event_id}"
+    },
+    "/audit-export-jobs": {
+      "$ref": "./paths/audit.json#/~1audit-export-jobs"
+    },
+    "/audit-export-jobs/{job_id}": {
+      "$ref": "./paths/audit.json#/~1audit-export-jobs~1{job_id}"
+    },
+    "/audit-export-jobs/{job_id}/download": {
+      "$ref": "./paths/audit.json#/~1audit-export-jobs~1{job_id}~1download"
+    },
+    "/legal-holds": {
+      "$ref": "./paths/audit.json#/~1legal-holds"
+    },
+    "/legal-holds/{hold_id}/remove": {
+      "$ref": "./paths/audit.json#/~1legal-holds~1{hold_id}~1remove"
+    },
+    "/audit-purge-requests": {
+      "$ref": "./paths/audit.json#/~1audit-purge-requests"
+    },
+    "/audit-purge-requests/{request_id}": {
+      "$ref": "./paths/audit.json#/~1audit-purge-requests~1{request_id}"
+    },
+    "/audit-purge-requests/{request_id}/approve": {
+      "$ref": "./paths/audit.json#/~1audit-purge-requests~1{request_id}~1approve"
+    }
+  },
+  "components": {
+    "schemas": {
+      "SuccessEnvelope": {
+        "$ref": "./components/shared.json#/schemas/SuccessEnvelope"
+      },
+      "ErrorEnvelope": {
+        "$ref": "./components/shared.json#/schemas/ErrorEnvelope"
+      }
+    },
+    "securitySchemes": {
+      "sanctumCookie": {
+        "$ref": "./components/shared.json#/securitySchemes/sanctumCookie"
+      },
+      "sanctumBearer": {
+        "$ref": "./components/shared.json#/securitySchemes/sanctumBearer"
+      }
+    },
+    "parameters": {
+      "Page": {
+        "$ref": "./components/shared.json#/parameters/Page"
+      },
+      "PerPage": {
+        "$ref": "./components/shared.json#/parameters/PerPage"
+      },
+      "IfMatch": {
+        "$ref": "./components/shared.json#/parameters/IfMatch"
+      },
+      "IdempotencyKey": {
+        "$ref": "./components/shared.json#/parameters/IdempotencyKey"
+      }
+    },
+    "requestBodies": {},
+    "responses": {
+      "Success": {
+        "$ref": "./components/shared.json#/responses/Success"
+      },
+      "Unauthenticated": {
+        "$ref": "./components/shared.json#/responses/Unauthenticated"
+      },
+      "Forbidden": {
+        "$ref": "./components/shared.json#/responses/Forbidden"
+      },
+      "Conflict": {
+        "$ref": "./components/shared.json#/responses/Conflict"
+      },
+      "Validation": {
+        "$ref": "./components/shared.json#/responses/Validation"
+      },
+      "RateLimited": {
+        "$ref": "./components/shared.json#/responses/RateLimited"
+      },
+      "ServerError": {
+        "$ref": "./components/shared.json#/responses/ServerError"
+      }
+    }
+  }
+}

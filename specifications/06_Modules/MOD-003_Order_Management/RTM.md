@@ -1,0 +1,13 @@
+# Order Requirement Traceability Matrix
+
+Status: DRAFT
+
+| Requirements | Rules/DB | APIs | UI | Reports/events | Acceptance tests |
+|---|---|---|---|---|---|
+| ORD-FR-001..005 | ORD-RULE-001..002; ORD-DB-001,005..006 | ORD-API-001..004 | ORD-UI-002..003 | ORD-RPT-002; ORD-EVT-001 | ORD-AC-001..004,014 |
+| ORD-FR-006..011 | ORD-RULE-003..006,014; ORD-DB-002..006 | ORD-API-005..011 | ORD-UI-003..004 | ORD-RPT-001,008; ORD-EVT-001 | ORD-AC-003..005,014 |
+| ORD-FR-012..018 | ORD-RULE-006..009,014; ORD-DB-007..008 | ORD-API-012..018 | ORD-UI-004..005 | ORD-RPT-003,008; ORD-EVT-002..003 | ORD-AC-005..008,011 |
+| ORD-FR-019..025 | ORD-RULE-010..012; ORD-DB-009..011 | ORD-API-019..022 | ORD-UI-006..007,009 | ORD-RPT-004..006; ORD-EVT-004..006 | ORD-AC-009..012 |
+| ORD-FR-026..030 | ORD-RULE-013; ORD-DB-012 | ORD-API-023..025 | ORD-UI-003,008..009 | ORD-RPT-006..007; ORD-EVT-006..008 | ORD-AC-013..015 |
+
+Grouped rows must be expanded into individual rows in the delivery RTM before approval.
