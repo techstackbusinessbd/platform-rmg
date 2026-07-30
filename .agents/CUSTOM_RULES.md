@@ -271,6 +271,19 @@ Approval অবশ্যই exact table name, exact column list এবং specif
 
 এই rule Core সহ full project-এর সব module, capability, pivot/history/audit/integration/staging table এবং পরবর্তী schema alteration-এর জন্য বাধ্যতামূলক।
 
+### 7.2 Pre-Create Full Column List and New-Column Decision
+
+কোনো table create করার আগে AI Agent System Owner-কে অবশ্যই একসঙ্গে দেখাবে:
+
+- exact table name এবং purpose;
+- complete proposed column list—column name, type, nullability, default এবং key/relationshipসহ;
+- কোন columns existing approved contract থেকে এসেছে;
+- কোনো `NEW / ADDITIONAL COLUMN` প্রস্তাব আছে কি না;
+- নতুন column থাকলে প্রতিটির reason এবং DB/API/UI/security/test impact;
+- নতুন column না থাকলে explicit statement: `NEW / ADDITIONAL COLUMNS: NONE`।
+
+System Owner complete table-column list এবং new/additional-column decision—দুটিই explicitভাবে approve না করা পর্যন্ত table creation, migration authoring, schema execution বা completion claim blocked থাকবে। পুরোনো table approval নতুন table-এ reuse করা যাবে না। Approval-এর পরে কোনো column add/remove/rename/retype/default/nullability change হলে revised full list দিয়ে renewed approval নিতে হবে।
+
 ---
 
 # 8. API Development Rule

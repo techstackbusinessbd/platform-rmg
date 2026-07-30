@@ -1,7 +1,7 @@
 # Database Standards
 
 Status: CONTROLLED DRAFT — RUN-DEC-004 and RUN-DEC-005 synchronized; physical dictionaries/DBA approval pending  
-Baseline version: 1.1.0
+Baseline version: 1.2.0
 
 ## Naming
 
@@ -58,6 +58,8 @@ Transactional and approved records use `voided_at`, `voided_by`, and `void_reaso
 - Necessary standard and already-approved physical-dictionary columns remain required where applicable. Any column outside the approved table contract requires explicit System Owner approval against the exact table name and exact column list before it may enter a migration.
 - Framework convenience, anticipated future use, generic metadata/JSON containers or inferred reporting needs do not authorize an additional column.
 - Without the DEC-062 approval record, the additional column remains `PENDING OWNER APPROVAL`; the migration may not be executed or declared complete.
+- DEC-070 requires a per-table pre-create approval sheet containing the complete column list and an explicit `NEW / ADDITIONAL COLUMNS: <list>` or `NONE` decision. Both the full list and new-column decision require System Owner approval before migration authoring/execution.
+- Any approved column add/remove/rename/retype/default/nullability change invalidates the prior table manifest until a revised complete list is re-approved.
 
 ## Data-dictionary template
 
@@ -71,3 +73,4 @@ No Core migration may be authored from the current logical table summaries; an a
 |---|---|---|---|
 | 1.0.0 | 2026-07-26 | Established controlled database baseline | CONTROLLED DRAFT |
 | 1.1.0 | 2026-07-30 | Added DEC-062 exact additional-column System Owner approval gate for all migrations | OWNER-APPROVED GOVERNANCE RULE |
+| 1.2.0 | 2026-07-30 | Added DEC-070 full pre-create column list and explicit new-column decision gate | OWNER-APPROVED GOVERNANCE RULE |
