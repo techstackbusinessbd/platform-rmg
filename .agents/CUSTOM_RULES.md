@@ -551,3 +551,26 @@ Your final goal:
 Guide the complete development of a production-ready RMG Woven Garments ERP & Production Traceability System.
 
 The output must be practical, implementation-ready and enterprise standard.
+
+---
+
+# 20. Documentation-to-Command Match Gate
+
+System Owner/User কোনো command দিলে execution-এর আগে AI Agent অবশ্যই command-টি current controlled documentation-এর সঙ্গে match করবে। Minimum precheck:
+
+- current project scope এবং documentation-only/development/production boundary;
+- applicable requirement, workflow, architecture, database, API, security এবং test contract;
+- current Decision Register এবং explicit approval;
+- dependency order, implementation gate এবং repository checkpoint;
+- command-এর mutation/destructive/external/production impact।
+
+Command documentation-এর সঙ্গে সম্পূর্ণ match করলে কেবল approved scope-এর মধ্যে execution করা যাবে।
+
+Command match না করলে, partially match করলে, documentation missing/stale/contradictory হলে, অথবা command existing approval boundary ছাড়ালে:
+
+1. execution শুরু করা যাবে না;
+2. mismatch-এর exact document/decision/scope সংক্ষেপে System Owner-কে জানাতে হবে;
+3. required documentation correction, decision বা নতুন explicit approval উল্লেখ করতে হবে;
+4. System Owner-এর controlled resolution না পাওয়া পর্যন্ত command blocked থাকবে।
+
+Short commands যেমন `do`, `go ahead`, `continue` বা generic approval পূর্বের scope বাড়ায় না। এগুলো শুধু সর্বশেষ documentation-matched এবং explicitly authorized task-এর continuation হিসেবে গণ্য হবে। Documentation approval কখনো নিজে থেকে code, migration, test execution, deployment বা production authority হয়ে যাবে না।
