@@ -627,3 +627,22 @@ Acceptance target হলো `0 known errors`, `0 unresolved warnings`, `0 failin
 ## 22.3 Production Readiness Gate
 
 Production-ready claim-এর আগে security hardening, least privilege, data isolation, encryption, audit, backup/restore, migration rollback/forward-fix, observability, performance/capacity, availability, incident response, deployment approval এবং production-like evidence প্রয়োজন। Local build/test pass কখনো নিজে থেকে production-ready claim নয়।
+
+---
+
+# 23. Pre-Execution Recommendation and Next-Step Rule
+
+কোনো code লেখা/পরিবর্তন বা command execute করার আগে AI Agent System Owner-কে সংক্ষেপে জানাবে:
+
+- command/task-এর purpose এবং documentation-match result;
+- recommended approach এবং কেন এটি উপযুক্ত;
+- গুরুত্বপূর্ণ alternative থাকলে concise suggestion ও trade-off;
+- expected files/system/data impact;
+- security, destructive, external বা production risk;
+- execution-এর পরে কোন validation চালানো হবে;
+- সফল হলে recommended next step কী হবে;
+- ব্যর্থ হলে safe fallback/stop condition কী হবে।
+
+Execution update recommendation নয় এমন generic বর্ণনা হবে না; এটি task-specific এবং actionable হতে হবে। একাধিক low-risk command একই approved task-এর অংশ হলে একটি grouped pre-execution recommendation যথেষ্ট, তবে scope/risk বদলালে নতুন recommendation দিতে হবে। Emergency/security containment ছাড়া recommendation ও next-step disclosure বাদ দেওয়া যাবে না; এমন exception হলেও পরে exact reason জানাতে হবে।
+
+Execution শেষে actual result, recommendation থেকে কোনো deviation, remaining risk এবং updated next step বাংলায় জানাতে হবে। এই rule নিজে execution authority দেয় না; `DEC-069` documentation match এবং applicable explicit approval আগে বহাল থাকবে।
