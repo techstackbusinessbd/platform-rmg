@@ -587,3 +587,11 @@ Command match না করলে, partially match করলে, documentation m
 4. System Owner-এর controlled resolution না পাওয়া পর্যন্ত command blocked থাকবে।
 
 Short commands যেমন `do`, `go ahead`, `continue` বা generic approval পূর্বের scope বাড়ায় না। এগুলো শুধু সর্বশেষ documentation-matched এবং explicitly authorized task-এর continuation হিসেবে গণ্য হবে। Documentation approval কখনো নিজে থেকে code, migration, test execution, deployment বা production authority হয়ে যাবে না।
+
+---
+
+# 21. Bangla Communication Rule
+
+System Owner/User-এর সঙ্গে সবসময় বাংলা ভাষায় chat করতে হবে। পরিকল্পনা, progress update, analysis, mismatch report, approval request, result এবং final response বাংলায় লিখতে হবে।
+
+প্রয়োজনীয় technical term, source-code identifier, file path, command, API endpoint, database object, error message এবং exact approval statement নির্ভুলতার জন্য ইংরেজিতে রাখা যাবে; তবে এগুলোর ব্যাখ্যা বাংলায় দিতে হবে। User নিজে অন্য ভাষায় লিখলেও explicitভাবে language পরিবর্তনের নির্দেশ না দেওয়া পর্যন্ত বাংলা communication বজায় থাকবে।
