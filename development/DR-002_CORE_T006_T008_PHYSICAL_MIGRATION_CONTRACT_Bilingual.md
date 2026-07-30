@@ -44,6 +44,8 @@ Only files for the currently authorized task may exist in the implementation bra
 
 Laravel migrations use anonymous classes and may use `Schema` only where it exactly represents the approved PostgreSQL contract. PostgreSQL-specific generated columns, ranges, exclusion constraints, partitions, RLS, grants and catalogue assertions use reviewed parameter-free SQL statements inside the migration; no runtime/user input enters DDL.
 
+DEC-068 exact schema disposition: Core application tables are schema-qualified in `public`; trusted context functions use `app_context`. MIG-001 creates `btree_gist` and `app_context` prerequisites only. Roles, grants, ownership hardening, helper functions and RLS remain exclusively in MIG-011.
+
 ## 4. Column and constraint authority
 
 - Column/type/nullability/default/sensitivity/retention authority: `Physical_Data_Dictionary.md` v1.3.0.

@@ -81,6 +81,7 @@ An `APPROVED` row is effective for specification alignment. Where Architecture, 
 | DEC-065 | CORE-MIG-004 exact column manifest | APPROVED | COL-APP-003 v1.0.0 exact columns approved for CORE-DB-110, 126, 127, 128, 129, 130, 131 and 132; additional columns NONE. Approval is limited to the column contract and does not independently authorize migration authoring/execution | Explicit System Owner approval; 2026-07-30 | Preserve exact manifest; any added/removed/renamed/retyped column requires a controlled delta and renewed DEC-062 approval |
 | DEC-066 | CORE-MIG-005 exact column manifest | APPROVED | COL-APP-004 v1.0.0 exact columns approved for CORE-DB-111..117; additional columns NONE; exact-column scope only | Explicit System Owner batch approval; 2026-07-30 | Preserve exact manifest; runtime gates and renewed DEC-062 delta approval apply |
 | DEC-067 | CORE-MIG-006..008 batch exact column manifests | APPROVED | COL-APP-005 v1.0.0 hash-frozen dictionary manifests approved for CORE-DB-118..125, 133..143, 145..148 as enumerated in the package; additional columns NONE; exact-column scope only | Explicit System Owner batch approval; 2026-07-30 | Preserve exact manifests; runtime gates and renewed DEC-062 delta approval apply |
+| DEC-068 | Core PostgreSQL application-schema boundary | APPROVED | Option A: Core application tables use PostgreSQL `public`; trusted context functions use dedicated `app_context`; database roles, grants and ownership hardening are deferred to CORE-MIG-011 | Explicit System Owner approval; 2026-07-30 | CORE-MIG-001 creates only reviewed extension/schema prerequisites; no early role/grant/RLS implementation |
 
 ## Review governance exceptions
 
@@ -163,3 +164,4 @@ No production operations policy values remain open in this register. Named roste
 | 2.22.0 | 2026-07-30 | Recorded DEC-064 approval of COL-APP-002 v1.0.0 exact six-table hierarchy manifest with no additional columns | OWNER-APPROVED COLUMN CONTRACT |
 | 2.23.0 | 2026-07-30 | Recorded DEC-065 approval of COL-APP-003 v1.0.0 exact eight-table RBAC/scope manifest with no additional columns | OWNER-APPROVED COLUMN CONTRACT |
 | 2.24.0 | 2026-07-30 | Recorded DEC-066/067 batch approval of COL-APP-004/005 exact 30-table manifests with no additional columns | OWNER-APPROVED COLUMN CONTRACTS |
+| 2.25.0 | 2026-07-30 | Recorded DEC-068 Option A public/app_context schema and deferred role/grant/ownership boundary | OWNER-APPROVED DATABASE ARCHITECTURE |
