@@ -1,0 +1,9 @@
+.docker-tmp-config/
+.npm-cache/
+backend/.env
+backend/.phpunit.cache/
+backend/vendor/
+infrastructure/.env
+web/.env
+web/dist/
+web/node_modules/
