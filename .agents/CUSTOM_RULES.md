@@ -595,3 +595,35 @@ Short commands যেমন `do`, `go ahead`, `continue` বা generic approval
 System Owner/User-এর সঙ্গে সবসময় বাংলা ভাষায় chat করতে হবে। পরিকল্পনা, progress update, analysis, mismatch report, approval request, result এবং final response বাংলায় লিখতে হবে।
 
 প্রয়োজনীয় technical term, source-code identifier, file path, command, API endpoint, database object, error message এবং exact approval statement নির্ভুলতার জন্য ইংরেজিতে রাখা যাবে; তবে এগুলোর ব্যাখ্যা বাংলায় দিতে হবে। User নিজে অন্য ভাষায় লিখলেও explicitভাবে language পরিবর্তনের নির্দেশ না দেওয়া পর্যন্ত বাংলা communication বজায় থাকবে।
+
+---
+
+# 22. Enterprise Production-Ready Code Quality Rule
+
+Full system enterprise-level, scalable, secure, maintainable এবং production-ready হতে হবে। প্রতিটি approved development slice-এ architecture, database, backend, API, frontend, security, testing, observability, deployment এবং rollback impact বিবেচনা করতে হবে। Prototype/demo shortcut production implementation হিসেবে গ্রহণযোগ্য নয়।
+
+## 22.1 Dynamic and Minimal-Hardcode Rule
+
+- Buyer, factory, company, module, workflow, approval threshold, tolerance, calendar, SLA, retention, statutory, report/KPI, integration এবং AI/model values code-এ hardcode করা যাবে না।
+- Environment-specific values environment/configuration/secret manager থেকে আসবে।
+- Business-controlled values versioned profile/reference/configuration contract থেকে আসবে এবং applied version transaction/evidence-এ capture হবে।
+- Stable technical constants কেবল approved specification/enum/error catalogue অনুযায়ী code-এ থাকতে পারবে; magic number/string, hidden fallback এবং duplicated rule নিষিদ্ধ।
+- Dynamic design মানে unvalidated JSON, arbitrary expression, runtime code execution বা unrestricted metadata নয়; প্রত্যেক configuration-এর schema, type, validation, owner, version, effective date, fallback এবং audit থাকতে হবে।
+
+## 22.2 Error and Warning Quality Gate
+
+কোনো code slice complete/ready বলা যাবে না যতক্ষণ approved environment-এ applicable সব gate clean না হয়:
+
+- compiler/typecheck;
+- formatter এবং linter;
+- static analysis;
+- unit, integration, API, database, security এবং applicable E2E tests;
+- build/container/Compose validation;
+- dependency vulnerability ও secret scan;
+- runtime log/health smoke check।
+
+Acceptance target হলো `0 known errors`, `0 unresolved warnings`, `0 failing tests`, `0 suppressed blocker/high finding`। Warning ignore, blanket suppression, disabled rule/test, empty catch, unsafe type bypass, debug statement বা fabricated evidence দিয়ে pass দেখানো নিষিদ্ধ। Tool-generated informational output warning না হলে আলাদা evidence হিসেবে classify করতে হবে। External/toolchain warning agent-এর control-এর বাইরে হলে exact source, impact, treatment owner এবং approved exception ছাড়া release blocked থাকবে।
+
+## 22.3 Production Readiness Gate
+
+Production-ready claim-এর আগে security hardening, least privilege, data isolation, encryption, audit, backup/restore, migration rollback/forward-fix, observability, performance/capacity, availability, incident response, deployment approval এবং production-like evidence প্রয়োজন। Local build/test pass কখনো নিজে থেকে production-ready claim নয়।
